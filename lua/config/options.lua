@@ -1,5 +1,5 @@
 vim.g.mapleader = " "
-
+vim.g.omni_sql_no_default_maps = 1
 vim.scriptencoding = "utf-8"
 vim.opt.encoding = "utf-8"
 vim.opt.fileencoding = "utf-8"
@@ -48,17 +48,17 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Add asterisks in block comments
 vim.opt.formatoptions:append({ "r" })
 
-vim.api.nvim_create_autocmd("ColorScheme", {
-  pattern = "sainnhe/sonokai",
-  -- group = ...,
-  callback = function()
-    vim.api.nvim_set_hl(0, "CopilotSuggestion", {
-      fg = "#555555",
-      ctermfg = 8,
-      force = true,
-    })
-  end,
-})
+-- vim.api.nvim_create_autocmd("ColorScheme", {
+--   pattern = "sainnhe/sonokai",
+--   -- group = ...,
+--   callback = function()
+--     vim.api.nvim_set_hl(0, "CopilotSuggestion", {
+--       fg = "#555555",
+--       ctermfg = 8,
+--       force = true,
+--     })
+--   end,
+-- })
 
 -- Get the current buffer name
 function SearchReplace()
@@ -78,3 +78,5 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.spell = false
   end,
 })
+
+vim.treesitter.language.register("sql", "mysql")
