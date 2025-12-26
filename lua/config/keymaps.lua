@@ -2,6 +2,8 @@ local keymap = vim.keymap
 local opts = { noremap = true, silent = true }
 
 keymap.set("n", "x", '"_x')
+keymap.set({ "n", "v" }, "3", "$", opts)
+keymap.set({ "n", "v" }, "1", "0", opts)
 
 -- Increment/decrement
 keymap.set("n", "+", "<C-a>")
@@ -20,10 +22,6 @@ keymap.set("n", "<C-S-k>", "<cmd>bnext<CR>", opts)
 keymap.set("n", "<Leader>w", ":update<Return>", opts)
 keymap.set("n", "<Leader>q", ":quit<Return>", opts)
 keymap.set("n", "q", ":qa<Return>", opts)
-
--- File explorer with NvimTree
-keymap.set("n", "<Leader>f", ":NvimTreeFindFile<Return>", opts)
-keymap.set("n", "<Leader>t", ":NvimTreeToggle<Return>", opts)
 
 -- Tabs
 keymap.set("n", "te", ":tabedit")
